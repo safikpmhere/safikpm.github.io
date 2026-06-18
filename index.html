@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Safik PM — Performance Marketing for Education</title>
+<meta name="description" content="Performance marketer helping EdTech companies and education institutions in India and abroad turn ad spend into enrolled students: paid acquisition, funnels, CRO, and CRM automation." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700;12..96,800&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ── tokens ── */
+:root {
+  --bg:       #0A0D0B;
+  --bg2:      #101410;
+  --bg3:      #141A14;
+  --surface:  #1A211A;
+  --gold:     #C8973A;
+  --gold-2:   #E0AD52;
+  --cream:    #EDE9E0;
+  --cream-2:  #C8C3B8;
+  --muted:    #6B7A70;
+  --dim:      #3A4840;
+  --line:     rgba(255,255,255,.06);
+  --line2:    rgba(255,255,255,.12);
+  --r:        10px;
+  --maxw:     1160px;
+}
+
+/* ── reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { font-family: inherit; }
+
+/* ── noise overlay ── */
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+  opacity: .025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px;
+}
+
+/* ── layout ── */
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+.section { padding: 120px 0; position: relative; }
+
+/* ── type ── */
+h1,h2,h3,h4 {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800; line-height: 1.02; letter-spacing: -.03em;
+}
+.eyebrow {
+  font-family: "Space Mono", monospace;
+  font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gold); display: inline-block;
+}
+.mono { font-family: "Space Mono", monospace; }
+
+/* ── nav ── */
+#hdr {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 0 28px; transition: background .4s, border-color .4s;
+  border-bottom: 1px solid transparent;
+}
+#hdr.scrolled {
+  background: rgba(10,13,11,.88);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-color: var(--line);
+}
+.nav-inner {
+  max-width: var(--maxw); margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+}
+.brand { display: flex; flex-direction: column; gap: 2px; }
+.brand b {
+  font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 17px;
+  letter-spacing: -.02em; color: var(--cream);
+}
+.brand span {
+  font-family: "Space Mono"; font-size: 9.5px; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--muted);
+}
+.nav-links { display: flex; align-items: center; gap: 30px; }
+.nav-links a {
+  font-size: 14px; color: var(--muted); font-weight: 500;
+  transition: color .2s; letter-spacing: .01em;
+}
+.nav-links a:hover { color: var(--cream); }
+.avail-pill {
+  display: flex; align-items: center; gap: 7px;
+  font-family: "Space Mono"; font-size: 11px; letter-spacing: .05em;
+  color: var(--cream-2); background: var(--surface);
+  border: 1px solid var(--line2); border-radius: 999px;
+  padding: 7px 14px;
+}
+.avail-pill .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #4ADE80; box-shadow: 0 0 0 3px rgba(74,222,128,.2);
+  animation: pulse 2.5s ease infinite;
+}
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 0 3px rgba(74,222,128,.2); }
+  50%      { box-shadow: 0 0 0 6px rgba(74,222,128,.04); }
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: "Inter"; font-weight: 600; font-size: 14.5px;
+  padding: 12px 22px; border-radius: 999px; cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform .18s, box-shadow .2s, background .2s, color .2s;
+}
+.btn-gold {
+  background: var(--gold); color: var(--bg);
+  box-shadow: 0 4px 28px -8px rgba(200,151,58,.6);
+}
+.btn-gold:hover { background: var(--gold-2); transform: translateY(-2px); box-shadow: 0 10px 30px -8px rgba(200,151,58,.7); }
+.btn-outline { border-color: var(--line2); color: var(--cream-2); }
+.btn-outline:hover { border-color: var(--muted); color: var(--cream); transform: translateY(-2px); }
+.menu-toggle { display: none; background: none; border: 0; cursor: pointer; color: var(--cream); padding: 6px; }
+
+/* ── hero ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 140px 0 100px;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 900px 600px at 90% -10%, rgba(200,151,58,.12), transparent 70%),
+    radial-gradient(ellipse 600px 500px at -5% 80%,  rgba(74,222,128,.05), transparent 60%);
+}
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none; opacity: .04;
+  background-image: linear-gradient(var(--cream) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--cream) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+.hero .wrap { position: relative; }
+.hero-meta {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+.hero h1 {
+  font-size: clamp(52px, 8.5vw, 112px);
+  max-width: 14ch; color: var(--cream);
+  font-weight: 800;
+}
+.hero h1 em { font-style: normal; color: var(--gold); }
+.hero-sub {
+  margin-top: 28px; max-width: 52ch;
+  color: var(--muted); font-size: clamp(16px, 1.8vw, 19px);
+  line-height: 1.7; font-weight: 400;
+}
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 40px; }
+.hero-chips {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-top: 52px;
+}
+.chip {
+  font-family: "Space Mono"; font-size: 11.5px; letter-spacing: .04em;
+  color: var(--muted); border: 1px solid var(--line2);
+  border-radius: 999px; padding: 7px 14px;
+  background: rgba(255,255,255,.03);
+  transition: border-color .2s, color .2s;
+}
+.chip:hover { border-color: var(--gold); color: var(--cream); }
+.chip b { color: var(--cream-2); }
+
+/* ── marquee ── */
+.marquee-wrap {
+  overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  padding: 18px 0; background: var(--bg2);
+}
+.marquee-track {
+  display: flex; gap: 0;
+  animation: scroll-left 30s linear infinite;
+  width: max-content;
+}
+.marquee-track:hover { animation-play-state: paused; }
+.marquee-item {
+  display: flex; align-items: center; gap: 28px; padding: 0 28px;
+  white-space: nowrap;
+  font-family: "Space Mono"; font-size: 12px; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted);
+}
+.marquee-item .sep { color: var(--gold); font-size: 18px; line-height: 1; }
+@keyframes scroll-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── stats ── */
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--line);
+  border: 1px solid var(--line); border-radius: var(--r);
+  overflow: hidden;
+}
+.stat-cell {
+  background: var(--bg2); padding: 40px 32px;
+  position: relative; overflow: hidden;
+}
+.stat-cell::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent 60%);
+}
+.stat-num {
+  font-family: "Bricolage Grotesque"; font-weight: 800;
+  font-size: clamp(42px, 5vw, 64px); letter-spacing: -.04em;
+  line-height: 1; color: var(--cream);
+}
+.stat-num sup { font-size: .4em; color: var(--gold); vertical-align: top; margin-top: .2em; }
+.stat-arrow { color: var(--gold); font-size: .55em; vertical-align: middle; margin-right: 2px; }
+.stat-label {
+  font-family: "Space Mono"; font-size: 11px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted); margin-top: 14px;
+}
+.stat-note {
+  font-size: 12px; color: var(--dim); margin-top: 32px;
+  font-family: "Space Mono"; letter-spacing: .04em;
+  text-align: center;
+}
+
+/* ── section headers ── */
+.sh { margin-bottom: 60px; }
+.sh h2 { font-size: clamp(32px, 4.5vw, 54px); margin-top: 16px; color: var(--cream); }
+.sh .lead { margin-top: 18px; color: var(--muted); font-size: 18px; max-width: 56ch; line-height: 1.7; }
+
+/* ── services ── */
+.services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.svc {
+  background: var(--bg2); padding: 44px 40px;
+  transition: background .25s;
+  display: flex; gap: 28px;
+}
+.svc:hover { background: var(--bg3); }
+.svc-n {
+  font-family: "Space Mono"; font-size: 11px; letter-spacing: .12em;
+  color: var(--dim); flex-shrink: 0; margin-top: 4px;
+  width: 32px;
+}
+.svc-body {}
+.svc h3 { font-size: 21px; color: var(--cream); margin-bottom: 12px; }
+.svc p { color: var(--muted); font-size: 15.5px; line-height: 1.65; }
+.svc-icon {
+  width: 40px; height: 40px; border-radius: 8px;
+  background: var(--surface); display: grid; place-items: center;
+  color: var(--gold); flex-shrink: 0; margin-bottom: 20px;
+}
+
+/* ── process ── */
+.process-steps {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 0; position: relative;
+}
+.process-steps::before {
+  content: ""; position: absolute; top: 36px; left: 10%;
+  right: 10%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: .4;
+}
+.step {
+  padding: 0 20px 0 0; position: relative;
+}
+.step-n {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--gold); display: grid; place-items: center;
+  font-family: "Space Mono"; font-size: 10px; color: var(--gold);
+  background: var(--bg); margin-bottom: 24px; position: relative; z-index: 1;
+  transition: background .2s;
+}
+.step:hover .step-n { background: var(--gold); color: var(--bg); }
+.step h3 { font-size: 18px; color: var(--cream); margin-bottom: 10px; }
+.step p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+/* ── audience ── */
+.aud-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.aud-card {
+  border: 1px solid var(--line2); border-radius: var(--r);
+  padding: 32px 26px; background: var(--bg2);
+  transition: border-color .2s, transform .2s;
+}
+.aud-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+.aud-card h3 { font-size: 17px; color: var(--cream); margin-bottom: 10px; }
+.aud-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+.aud-card .aud-icon { font-size: 28px; margin-bottom: 18px; }
+
+/* ── about ── */
+.about-grid {
+  display: grid; grid-template-columns: 420px 1fr;
+  gap: 80px; align-items: start;
+}
+.about-vis {
+  position: sticky; top: 100px;
+}
+.about-photo {
+  aspect-ratio: 4/5; border-radius: 16px;
+  background: linear-gradient(150deg, var(--bg3), var(--surface));
+  border: 1px solid var(--line2); overflow: hidden;
+  display: grid; place-items: center; position: relative;
+}
+.about-photo span {
+  font-family: "Bricolage Grotesque"; font-weight: 800;
+  font-size: 120px; letter-spacing: -.06em; color: var(--gold);
+  opacity: .35;
+}
+.about-photo::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 300px 200px at 70% 0, rgba(200,151,58,.15), transparent 60%);
+}
+.about-badge {
+  margin-top: 16px; padding: 16px 20px;
+  border: 1px solid var(--line2); border-radius: var(--r);
+  background: var(--bg2);
+  display: flex; align-items: center; gap: 12px;
+}
+.about-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; flex-shrink: 0; }
+.about-badge span { font-size: 13.5px; color: var(--cream-2); }
+.about-text h2 { font-size: clamp(30px, 3.8vw, 44px); color: var(--cream); margin-top: 16px; }
+.about-text p { color: var(--muted); font-size: 16.5px; line-height: 1.75; margin-top: 20px; }
+.about-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: var(--line);
+  border: 1px solid var(--line2); border-radius: var(--r);
+  overflow: hidden; margin-top: 36px;
+}
+.about-stat { background: var(--bg2); padding: 20px; text-align: center; }
+.about-stat .n {
+  font-family: "Bricolage Grotesque"; font-weight: 800;
+  font-size: 30px; color: var(--gold); letter-spacing: -.03em;
+}
+.about-stat .l { font-family: "Space Mono"; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+
+/* ── testimonial ── */
+.testi-wrap {
+  max-width: 900px; margin: 0 auto; text-align: center;
+  padding: 80px 0;
+}
+.testi-mark {
+  font-family: "Bricolage Grotesque"; font-size: 96px; line-height: .7;
+  color: var(--gold); opacity: .3; margin-bottom: -8px;
+  display: block;
+}
+.testi-wrap blockquote {
+  font-family: "Bricolage Grotesque"; font-weight: 500;
+  font-size: clamp(22px, 3vw, 34px); line-height: 1.25;
+  letter-spacing: -.02em; color: var(--cream);
+}
+.testi-who {
+  margin-top: 28px; font-family: "Space Mono"; font-size: 12px;
+  letter-spacing: .1em; color: var(--muted); text-transform: uppercase;
+}
+
+/* ── form ── */
+.form-layout {
+  display: grid; grid-template-columns: 1fr 480px;
+  gap: 80px; align-items: start;
+}
+.form-side h2 { font-size: clamp(30px, 4vw, 48px); color: var(--cream); margin-top: 16px; }
+.form-side .lead { color: var(--muted); font-size: 17px; margin-top: 16px; line-height: 1.7; }
+.contact-items { margin-top: 40px; display: flex; flex-direction: column; gap: 14px; }
+.contact-item {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 14.5px; color: var(--muted);
+}
+.contact-item a { color: var(--cream-2); transition: color .2s; }
+.contact-item a:hover { color: var(--gold); }
+.contact-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: var(--surface); display: grid; place-items: center;
+  flex-shrink: 0; color: var(--gold); font-size: 15px;
+}
+.form-box {
+  background: var(--bg2); border: 1px solid var(--line2);
+  border-radius: 16px; padding: 36px;
+}
+.fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field.full { grid-column: 1/-1; }
+label {
+  font-family: "Space Mono"; font-size: 10.5px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted);
+}
+input, select, textarea {
+  font-family: "Inter"; font-size: 15px; color: var(--cream);
+  background: var(--bg3); border: 1px solid var(--line2);
+  border-radius: 8px; padding: 13px 15px; outline: none;
+  transition: border-color .2s, background .2s; width: 100%;
+}
+input::placeholder, textarea::placeholder { color: var(--dim); }
+input:focus, select:focus, textarea:focus {
+  border-color: var(--gold); background: rgba(200,151,58,.04);
+}
+select option { background: #1a2120; color: var(--cream); }
+textarea { resize: vertical; min-height: 90px; }
+.hp { position: absolute; left: -9999px; opacity: 0; }
+.form-foot { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+.form-note { font-size: 12.5px; color: var(--muted); }
+.form-status { font-size: 14px; font-weight: 600; min-height: 20px; }
+.form-status.ok { color: #4ADE80; }
+.form-status.err { color: #FC8181; }
+
+/* ── footer ── */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 48px 0;
+}
+.foot {
+  display: flex; justify-content: space-between;
+  align-items: center; gap: 24px; flex-wrap: wrap;
+}
+.foot-brand b {
+  font-family: "Bricolage Grotesque"; font-weight: 800;
+  font-size: 18px; letter-spacing: -.02em; color: var(--cream);
+}
+.foot-brand span {
+  display: block; font-family: "Space Mono"; font-size: 10px;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 6px;
+}
+.foot-links { display: flex; gap: 22px; }
+.foot-links a {
+  font-size: 14px; color: var(--muted);
+  transition: color .2s;
+}
+.foot-links a:hover { color: var(--cream); }
+.foot-copy { font-family: "Space Mono"; font-size: 11px; color: var(--dim); letter-spacing: .06em; }
+
+/* ── dividers ── */
+.hr { height: 1px; background: var(--line); }
+
+/* ── reveal ── */
+.r {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .75s cubic-bezier(.2,.8,.2,1), transform .75s cubic-bezier(.2,.8,.2,1);
+}
+.r.in { opacity: 1; transform: none; }
+
+/* ── responsive ── */
+@media (max-width: 1020px) {
+  .form-layout { grid-template-columns: 1fr; gap: 52px; }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .about-vis { position: static; }
+  .about-photo { max-width: 360px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 860px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .process-steps::before { display: none; }
+  .aud-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 660px) {
+  .section { padding: 80px 0; }
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex; position: fixed; top: 72px; left: 0; right: 0;
+    flex-direction: column; gap: 4px;
+    background: rgba(10,13,11,.97); backdrop-filter: blur(20px);
+    padding: 20px 28px 28px; border-bottom: 1px solid var(--line);
+  }
+  .nav-links.open a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .menu-toggle { display: flex; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: 1fr; }
+  .aud-grid { grid-template-columns: 1fr; }
+  .fgrid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: clamp(42px, 11vw, 70px); }
+  .hero-cta .btn { flex: 1; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+  .marquee-track { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<header id="hdr">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <b>Safik&nbsp;PM</b>
+      <span>Performance&nbsp;Marketing</span>
+    </a>
+    <nav class="nav-links" id="navlinks">
+      <a href="#results">Results</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="btn btn-gold" style="padding:9px 18px;font-size:13.5px">Book a call →</a>
+    </nav>
+    <button class="menu-toggle" id="menuBtn" aria-label="Toggle menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M3 6h18M3 12h18M3 18h18"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="wrap">
+      <div class="hero-meta r">
+        <span class="eyebrow">Performance marketing · Education</span>
+        <div class="avail-pill">
+          <span class="dot"></span>
+          <span>Taking new clients</span>
+        </div>
+      </div>
+      <h1 class="r">Turn ad spend into <em>enrolled students.</em></h1>
+      <p class="hero-sub r">
+        I help EdTech companies and education institutions across India and abroad
+        build paid-acquisition funnels that lower cost-per-lead and fill seats —
+        not just generate clicks.
+      </p>
+      <div class="hero-cta r">
+        <a class="btn btn-gold" href="#contact">Book a strategy call →</a>
+        <a class="btn btn-outline" href="#results">See the results</a>
+      </div>
+      <div class="hero-chips r">
+        <span class="chip"><b>6+ yrs</b> performance marketing</span>
+        <span class="chip">Meta Ads</span>
+        <span class="chip">Google Ads</span>
+        <span class="chip">LinkedIn Ads</span>
+        <span class="chip">Zoho CRM</span>
+        <span class="chip">n8n automation</span>
+        <span class="chip">Calicut, India</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE ── -->
+  <div class="marquee-wrap">
+    <div class="marquee-track" aria-hidden="true">
+      <!-- duplicated for seamless loop -->
+      <span class="marquee-item">Paid Acquisition <span class="sep">✦</span></span>
+      <span class="marquee-item">Lead Generation <span class="sep">✦</span></span>
+      <span class="marquee-item">Funnel Optimisation <span class="sep">✦</span></span>
+      <span class="marquee-item">CRO <span class="sep">✦</span></span>
+      <span class="marquee-item">CRM Automation <span class="sep">✦</span></span>
+      <span class="marquee-item">Meta Ads <span class="sep">✦</span></span>
+      <span class="marquee-item">Google Ads <span class="sep">✦</span></span>
+      <span class="marquee-item">LinkedIn Ads <span class="sep">✦</span></span>
+      <span class="marquee-item">Attribution Tracking <span class="sep">✦</span></span>
+      <span class="marquee-item">EdTech Marketing <span class="sep">✦</span></span>
+      <span class="marquee-item">Enrolment Growth <span class="sep">✦</span></span>
+      <span class="marquee-item">Paid Acquisition <span class="sep">✦</span></span>
+      <span class="marquee-item">Lead Generation <span class="sep">✦</span></span>
+      <span class="marquee-item">Funnel Optimisation <span class="sep">✦</span></span>
+      <span class="marquee-item">CRO <span class="sep">✦</span></span>
+      <span class="marquee-item">CRM Automation <span class="sep">✦</span></span>
+      <span class="marquee-item">Meta Ads <span class="sep">✦</span></span>
+      <span class="marquee-item">Google Ads <span class="sep">✦</span></span>
+      <span class="marquee-item">LinkedIn Ads <span class="sep">✦</span></span>
+      <span class="marquee-item">Attribution Tracking <span class="sep">✦</span></span>
+      <span class="marquee-item">EdTech Marketing <span class="sep">✦</span></span>
+      <span class="marquee-item">Enrolment Growth <span class="sep">✦</span></span>
+    </div>
+  </div>
+
+  <!-- ── RESULTS ── -->
+  <section class="section" id="results">
+    <div class="wrap">
+      <div class="sh r">
+        <span class="eyebrow">The numbers</span>
+        <h2>Built to be measured.</h2>
+        <p class="lead">Every rupee of ad budget tracked from impression to enrolled student. A snapshot of what that looks like in practice.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-cell r">
+          <div class="stat-num" data-count="40" data-suffix="%"><span class="stat-arrow">↓</span>0%</div>
+          <div class="stat-label">Lower cost per lead</div>
+        </div>
+        <div class="stat-cell r">
+          <div class="stat-num" data-count="3" data-prefix="₹" data-suffix="L+/mo">₹0</div>
+          <div class="stat-label">Ad spend managed monthly</div>
+        </div>
+        <div class="stat-cell r">
+          <div class="stat-num" data-count="10" data-suffix="+">0+</div>
+          <div class="stat-label">Education brands served</div>
+        </div>
+        <div class="stat-cell r">
+          <div class="stat-num" data-count="6" data-suffix="+ yrs">0+</div>
+          <div class="stat-label">In paid acquisition</div>
+        </div>
+      </div>
+      <p class="stat-note r">Figures are indicative — verified metrics shared during discovery calls.</p>
+    </div>
+  </section>
+
+  <!-- ── SERVICES ── -->
+  <section class="section" id="services" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh r">
+        <span class="eyebrow">What I do</span>
+        <h2>The full enrolment engine.</h2>
+        <p class="lead">From the first ad impression to a qualified lead in your CRM — I own the parts that decide whether a campaign pays for itself.</p>
+      </div>
+      <div class="services-grid">
+        <div class="svc r">
+          <div class="svc-n">01</div>
+          <div class="svc-body">
+            <h3>Paid Acquisition</h3>
+            <p>Meta, Google and LinkedIn campaigns engineered around enrolment cost — not vanity reach. Structured testing, creative iteration, and budget that follows what converts.</p>
+          </div>
+        </div>
+        <div class="svc r">
+          <div class="svc-n">02</div>
+          <div class="svc-body">
+            <h3>Funnels &amp; CRO</h3>
+            <p>Landing pages and lead forms designed to qualify and convert. I audit the leaks between click and enquiry and fix the ones that quietly drain spend.</p>
+          </div>
+        </div>
+        <div class="svc r">
+          <div class="svc-n">03</div>
+          <div class="svc-body">
+            <h3>CRM &amp; Automation</h3>
+            <p>Leads piped cleanly into Zoho or your CRM, with n8n workflows that route, score, and follow up — so your sales team calls the right people first.</p>
+          </div>
+        </div>
+        <div class="svc r">
+          <div class="svc-n">04</div>
+          <div class="svc-body">
+            <h3>Tracking That Holds</h3>
+            <p>Pixels, conversion events and lead-source attribution set up properly, so you always know which campaign produced which admission.</p>
+          </div>
+        </div>
+        <div class="svc r">
+          <div class="svc-n">05</div>
+          <div class="svc-body">
+            <h3>Reporting Dashboards</h3>
+            <p>Live spend, CPL, lead and conversion dashboards — automated from the ad platforms into Google Sheets — so decisions run on data, not guesswork.</p>
+          </div>
+        </div>
+        <div class="svc r">
+          <div class="svc-n">06</div>
+          <div class="svc-body">
+            <h3>Funnel Strategy</h3>
+            <p>For new programs or new markets: positioning, offer, and a go-to-market plan to launch and scale paid demand without burning the first month's budget.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PROCESS ── -->
+  <section class="section" id="process" style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="sh r">
+        <span class="eyebrow">How we'd work together</span>
+        <h2>A clear, five-step engagement.</h2>
+      </div>
+      <div class="process-steps">
+        <div class="step r">
+          <div class="step-n">01</div>
+          <h3>Audit</h3>
+          <p>I review your accounts, funnel and tracking to find where spend and leads are leaking.</p>
+        </div>
+        <div class="step r">
+          <div class="step-n">02</div>
+          <h3>Build</h3>
+          <p>Campaign structure, creative angles, landing pages and CRM routing set up to convert.</p>
+        </div>
+        <div class="step r">
+          <div class="step-n">03</div>
+          <h3>Launch</h3>
+          <p>Go live with controlled budgets and clean attribution from day one.</p>
+        </div>
+        <div class="step r">
+          <div class="step-n">04</div>
+          <h3>Optimise</h3>
+          <p>Daily reads on CPL and quality; budget shifts to what brings enrolments.</p>
+        </div>
+        <div class="step r">
+          <div class="step-n">05</div>
+          <h3>Report</h3>
+          <p>Transparent dashboards and a monthly review tied to admissions, not clicks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── AUDIENCE ── -->
+  <section class="section" id="audience">
+    <div class="wrap">
+      <div class="sh r">
+        <span class="eyebrow">Who I work with</span>
+        <h2>Education brands serious about growth.</h2>
+      </div>
+      <div class="aud-grid">
+        <div class="aud-card r">
+          <div class="aud-icon">🎓</div>
+          <h3>EdTech Companies</h3>
+          <p>Online courses, skilling and test-prep platforms scaling enrolments.</p>
+        </div>
+        <div class="aud-card r">
+          <div class="aud-icon">🏛</div>
+          <h3>Colleges &amp; Universities</h3>
+          <p>Degree and B-school programs filling seats for each intake.</p>
+        </div>
+        <div class="aud-card r">
+          <div class="aud-icon">🏫</div>
+          <h3>Schools &amp; Academies</h3>
+          <p>Admissions-driven institutions building a predictable lead pipeline.</p>
+        </div>
+        <div class="aud-card r">
+          <div class="aud-icon">📚</div>
+          <h3>Coaching &amp; Training</h3>
+          <p>Centres and tutors turning local and online demand into sign-ups.</p>
+        </div>
+      </div>
+      <p class="r" style="margin-top:28px;color:var(--muted);font-size:16px">
+        Based in Calicut, India — working with education clients across India, the GCC, and beyond.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ── -->
+  <section class="section" id="about" style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-vis r">
+          <div class="about-photo">
+            <span>SP</span>
+          </div>
+          <div class="about-badge">
+            <span class="dot"></span>
+            <span>Currently taking new clients</span>
+          </div>
+          <div class="about-stats">
+            <div class="about-stat">
+              <div class="n">6+</div>
+              <div class="l">Years</div>
+            </div>
+            <div class="about-stat">
+              <div class="n">10+</div>
+              <div class="l">Brands</div>
+            </div>
+            <div class="about-stat">
+              <div class="n">3</div>
+              <div class="l">Platforms</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-text">
+          <span class="eyebrow r">The person behind the work</span>
+          <h2 class="r">Six years making education marketing actually pay off.</h2>
+          <p class="r">I'm Safik — a performance marketer focused on lead generation, funnel building and conversion for the education sector. I currently lead marketing for a high-ticket undergraduate B-school program, and I consult with education brands that want their ad spend to produce admissions, not just activity.</p>
+          <p class="r">My work sits where strategy meets execution: I run the ads, fix the tracking, build the automations, and report on the one number that matters — enrolled students. If you're spending on growth and not sure it's working, that's exactly the problem I solve.</p>
+          <div class="r" style="margin-top:32px">
+            <a class="btn btn-gold" href="#contact">Start a conversation →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIAL ── -->
+  <section class="section">
+    <div class="wrap">
+      <div class="testi-wrap r">
+        <span class="testi-mark">"</span>
+        <blockquote>
+          Safik rebuilt our paid funnel end to end. Within a quarter our cost per lead dropped sharply and our sales team was finally calling leads worth calling.
+        </blockquote>
+        <p class="testi-who">— Client name · Role · Institution</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section class="section" id="contact" style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="form-layout">
+        <div class="form-side">
+          <span class="eyebrow r">Let's talk</span>
+          <h2 class="r">Tell me about your goal — I'll come back with a plan.</h2>
+          <p class="lead r">Share a few details and I'll reply within one business day to set up a call. No pitch decks, just a straight read on what your growth needs.</p>
+          <div class="contact-items r">
+            <div class="contact-item">
+              <div class="contact-icon">✉</div>
+              <a href="mailto:msafikpm@gmail.com">msafikpm@gmail.com</a>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">💬</div>
+              <a href="https://wa.me/918089573131" target="_blank" rel="noopener">+91 80895 73131</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-box r">
+          <form id="leadForm" novalidate>
+            <div class="fgrid">
+              <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" placeholder="Full name" required></div>
+              <div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" placeholder="you@institution.com" required></div>
+              <div class="field"><label for="org">Organisation</label><input id="org" name="organisation" type="text" placeholder="Institution / company"></div>
+              <div class="field"><label for="country">Country</label><input id="country" name="country" type="text" placeholder="e.g. India, UAE"></div>
+              <div class="field">
+                <label for="type">Type of organisation</label>
+                <select id="type" name="org_type">
+                  <option value="">Select…</option>
+                  <option>EdTech company</option>
+                  <option>College / University</option>
+                  <option>School / Academy</option>
+                  <option>Coaching / Training</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="budget">Monthly ad budget</label>
+                <select id="budget" name="monthly_budget">
+                  <option value="">Select…</option>
+                  <option>Under ₹50k / $600</option>
+                  <option>₹50k–₹2L / $600–$2.5k</option>
+                  <option>₹2L–₹5L / $2.5k–$6k</option>
+                  <option>₹5L+ / $6k+</option>
+                  <option>Not running ads yet</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="goal">Main goal</label>
+                <select id="goal" name="goal">
+                  <option value="">Select…</option>
+                  <option>More enrolments / admissions</option>
+                  <option>Lower cost per lead</option>
+                  <option>Launch a new program or market</option>
+                  <option>Fix tracking &amp; attribution</option>
+                  <option>Set up CRM / automation</option>
+                  <option>Something else</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="msg">Anything else?</label>
+                <textarea id="msg" name="message" placeholder="A line or two about where you are now."></textarea>
+              </div>
+            </div>
+            <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="form-foot">
+              <button class="btn btn-gold" type="submit" id="submitBtn" style="width:100%;justify-content:center">Send &amp; book my call →</button>
+              <p class="form-note">Your details go straight to me — no spam, no list-selling.</p>
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <b>Safik PM</b>
+      <span>Performance marketing for education · Calicut, India</span>
+    </div>
+    <div class="foot-links">
+      <a href="https://linkedin.com/in/safik-pm" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="foot-copy">© 2025 Safik PM</div>
+  </div>
+</footer>
+
+<script>
+  /* ─── LEAD CONFIG ─────────────────────────────────────
+     mode: "web3forms" → paste your Web3Forms key below.
+     mode: "webhook"   → paste your n8n webhook URL below.
+  ──────────────────────────────────────────────────── */
+  const LEAD_CONFIG = {
+    mode: "web3forms",
+    webhookUrl: "https://YOUR-N8N-HOST/webhook/portfolio-lead",
+    web3formsKey: "YOUR_WEB3FORMS_ACCESS_KEY"
+  };
+
+  /* ─── nav scroll ─── */
+  const hdr = document.getElementById('hdr');
+  addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 16), { passive: true });
+
+  /* ─── mobile menu ─── */
+  const navlinks = document.getElementById('navlinks');
+  document.getElementById('menuBtn').addEventListener('click', () => navlinks.classList.toggle('open'));
+  navlinks.addEventListener('click', e => { if (e.target.tagName === 'A') navlinks.classList.remove('open'); });
+
+  /* ─── scroll reveal ─── */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en, i) => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: .12 });
+  document.querySelectorAll('.r').forEach((el, i) => {
+    el.style.transitionDelay = (i % 5 * 55) + 'ms';
+    io.observe(el);
+  });
+
+  /* ─── count-up stats ─── */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target;
+      const target = +el.dataset.count;
+      const pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+      const arrow = el.querySelector('.stat-arrow');
+      const arrowHTML = arrow ? arrow.outerHTML : '';
+      if (reduce) { el.innerHTML = arrowHTML + pre + target + suf; cio.unobserve(el); return; }
+      let cur = 0;
+      const steps = 45, inc = target / steps;
+      const t = setInterval(() => {
+        cur += inc;
+        if (cur >= target) { cur = target; clearInterval(t); }
+        el.innerHTML = arrowHTML + pre + Math.round(cur) + suf;
+      }, 20);
+      cio.unobserve(el);
+    });
+  }, { threshold: .5 });
+  document.querySelectorAll('.stat-num[data-count]').forEach(c => cio.observe(c));
+
+  /* ─── form submit ─── */
+  const form = document.getElementById('leadForm');
+  const statusEl = document.getElementById('formStatus');
+  const btn = document.getElementById('submitBtn');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    statusEl.className = 'form-status';
+    if (form.company_website.value) return;
+    if (!form.name.value.trim() || !form.email.value.trim()) {
+      statusEl.textContent = 'Please add your name and email.';
+      statusEl.classList.add('err'); return;
+    }
+    const data = Object.fromEntries(new FormData(form).entries());
+    delete data.company_website;
+    data.source = 'portfolio-website';
+    data.submitted_at = new Date().toISOString();
+
+    btn.disabled = true;
+    const label = btn.textContent;
+    btn.textContent = 'Sending…';
+    try {
+      let res;
+      if (LEAD_CONFIG.mode === 'web3forms') {
+        res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ access_key: LEAD_CONFIG.web3formsKey, subject: 'New lead from portfolio site', ...data })
+        });
+      } else {
+        res = await fetch(LEAD_CONFIG.webhookUrl, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+        });
+      }
+      if (!res.ok) throw new Error('bad status');
+      form.reset();
+      statusEl.textContent = 'Thanks — your message is in. I\'ll reply within one business day.';
+      statusEl.classList.add('ok');
+    } catch (err) {
+      statusEl.textContent = 'Something went wrong. Email me directly and I\'ll fix it.';
+      statusEl.classList.add('err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+  });
+</script>
+</body>
+</html>
